@@ -1,0 +1,10 @@
+build/
+*.exe
+*.out
+*.o
+*.obj
+*.bin
+data/
+.vscode/
+*.notes.md
+scratch/
