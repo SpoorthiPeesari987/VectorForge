@@ -23,13 +23,16 @@ bool is_better(const SearchResult& a, const SearchResult& b, Metric metric) {
 
 float compute_scan_score(
     const float* query,
-    const float* vec,
+    float query_norm,
+    const VectorStore& store,
+    std::size_t index,
     std::size_t dim,
     Metric metric
 ) {
+    const float* vec = store.get_pointer(index);
     switch (metric) {
         case Metric::Cosine:
-            return cosine_similarity(query, vec, dim);
+            return cosine_with_norms(query, query_norm, vec, store.norm_at(index), dim);
         case Metric::DotProduct:
             return dot_product(query, vec, dim);
         case Metric::L2:
@@ -71,8 +74,9 @@ std::vector<SearchResult> search_exact(
     };
 
     const float* query_ptr = query.data();
+    const float query_norm = (metric == Metric::Cosine) ? l2_norm(query_ptr, dim) : 0.0f;
     for (std::size_t i = 0; i < store.size(); ++i) {
-        const float score = compute_scan_score(query_ptr, store.get_pointer(i), dim, metric);
+        const float score = compute_scan_score(query_ptr, query_norm, store, i, dim, metric);
         const SearchResult candidate{store.id_at(i), score};
 
         if (heap.size() < top_k) {

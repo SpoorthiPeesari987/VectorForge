@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <random>
+#include <string>
 #include <vector>
 
 namespace vectorforge {
@@ -23,6 +24,9 @@ public:
 
     void build(const VectorStore& store);
 
+    void save(const std::string& path) const;
+    void load(const std::string& path);
+
     std::vector<SearchResult> search(
         const VectorStore& store,
         const std::vector<float>& query,
@@ -39,6 +43,7 @@ public:
     Metric metric() const noexcept;
     std::size_t M() const noexcept;
     std::size_t ef_construction() const noexcept;
+    std::uint32_t seed() const noexcept;
 
     int node_level(std::size_t node_idx) const;
     const std::vector<std::size_t>& neighbors(std::size_t node_idx, int layer) const;
@@ -62,6 +67,7 @@ private:
     DistNode search_layer_greedy(
         const VectorStore& store,
         const float* query,
+        float query_norm,
         std::size_t entry_point,
         float entry_dist,
         int layer,
@@ -71,6 +77,7 @@ private:
     std::vector<DistNode> search_layer(
         const VectorStore& store,
         const float* query,
+        float query_norm,
         std::size_t entry_point,
         std::size_t ef,
         int layer,

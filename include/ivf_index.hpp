@@ -5,6 +5,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <string>
 #include <vector>
 
 namespace vectorforge {
@@ -22,6 +23,9 @@ public:
 
     void build(const VectorStore& store);
 
+    void save(const std::string& path) const;
+    void load(const std::string& path);
+
     // Optional vectors_scanned receives the exact number of stored vectors evaluated
     // during the fine scan step.
     std::vector<SearchResult> search(
@@ -35,6 +39,9 @@ public:
     bool is_built() const noexcept;
     std::size_t nlist() const noexcept;
     std::size_t dim() const noexcept;
+    std::size_t num_vectors() const noexcept;
+    std::size_t max_iters() const noexcept;
+    std::uint32_t seed() const noexcept;
     Metric metric() const noexcept;
     std::vector<std::size_t> list_sizes() const;
 
@@ -47,6 +54,7 @@ private:
     std::size_t max_iters_;
     std::uint32_t seed_;
     std::size_t dim_ = 0;
+    std::size_t num_vectors_ = 0;
     bool built_ = false;
     std::vector<float> centroids_;
     std::vector<std::vector<std::size_t>> inverted_lists_;
