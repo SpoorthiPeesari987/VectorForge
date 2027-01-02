@@ -1,0 +1,5 @@
+numpy>=1.24
+sentence-transformers>=2.7
+datasets>=2.18
+# Optional: only needed if converting ann-benchmarks HDF5 files instead of .fvecs
+# h5py>=3.10
